@@ -1,0 +1,4 @@
+'QAPhase24.decode_encode' depends on axioms: [propext, Lean.ofReduceBool]
+'QAPhase24.quadratic_closure' depends on axioms: [propext]
+'QAPhase24.reconstructed_all_steps' depends on axioms: [propext, Lean.ofReduceBool]
+'QAPhase24.primitive_half_phase' depends on axioms: [propext, Lean.ofReduceBool]

@@ -1,0 +1,22 @@
+name: QA mod24 phase core
+"on":
+  pull_request:
+    paths:
+      - 'qa_arithmetic/**'
+      - 'qa_alphageometry_ptolemy/qa_mod24_phase_observer_cert_v1/**'
+      - '.github/workflows/qa-mod24-phase.yml'
+  workflow_dispatch:
+jobs:
+  exact-and-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact positive and negative replay
+        run: python3 qa_alphageometry_ptolemy/qa_mod24_phase_observer_cert_v1/validator.py --self-test
+      - name: Download pinned Lean toolchain
+        run: |
+          curl -fL https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o lean.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  lean.tar.zst" | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+      - name: Strict Lean replay
+        run: python3 qa_alphageometry_ptolemy/qa_mod24_phase_observer_cert_v1/formal/replay.py --lean "$PWD/lean-4.19.0-linux/bin/lean"

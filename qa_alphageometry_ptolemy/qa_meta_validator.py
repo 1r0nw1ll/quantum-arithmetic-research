@@ -14092,6 +14092,23 @@ def _validate_qa_orbit_satellite_ramification_cert_family(base_dir):
     return None
 
 
+def _validate_qa_mod24_phase_observer_cert_family(base_dir):
+    """Cert [534]: exact Python replay; Lean status is a separate proof receipt."""
+    import subprocess
+    fam_dir = os.path.join(base_dir, "qa_mod24_phase_observer_cert_v1")
+    validator = os.path.join(fam_dir, "validator.py")
+    if not os.path.exists(validator):
+        raise RuntimeError("Missing mod-24 phase observer validator")
+    proc = subprocess.run([sys.executable, validator, "--self-test"],
+                          capture_output=True, text=True, timeout=120, cwd=fam_dir)
+    if proc.returncode != 0:
+        raise RuntimeError("mod-24 phase observer replay failed: " + proc.stdout + proc.stderr)
+    payload = json.loads(proc.stdout)
+    if payload.get("ok") is not True or payload.get("negative_fixture_count") != 14:
+        raise RuntimeError("mod-24 phase observer incomplete positive/negative replay")
+    return None
+
+
 # Populate FAMILY_SWEEPS now that all validator functions are defined.
 # To add a new family: add ONE entry here. That's it.
 # Format: (id, label, validator_fn, pass_description, doc_slug, family_root_rel, must_have_dedicated_root)
@@ -14103,6 +14120,10 @@ def _validate_qa_orbit_satellite_ramification_cert_family(base_dir):
 # - New families should set must_have_dedicated_root=True and use a dedicated directory root
 #   (i.e., do not use family_root_rel="." for new families).
 FAMILY_SWEEPS = [
+    (534, "QA Mod24 Phase Observer Cert family",
+     _validate_qa_mod24_phase_observer_cert_family,
+     "Exact finite Python replay: 576-state codec, closed CFGE observation, four-bit primitive charts, T/T2 clocks, unit action, phase transport; 14 negative fixtures. Lean replay is reported separately.",
+     "534_qa_mod24_phase_observer_cert", "qa_mod24_phase_observer_cert_v1", True),
     (533, "QA Orbit Satellite Ramification Cert family",
      _validate_qa_orbit_satellite_ramification_cert_family,
      "QA Orbit Satellite Ramification Cert [533]. CLAIM: qa_step(b,e,m) is conjugate to the Fibonacci matrix M=[[0,1],[1,1]] on (Z/mZ)^2 with 0 relabeled m; x*x-x-1 has discriminant 5, which is irreducible mod 3 (every nonzero mod-3 vector has orbit period exactly 8, the source of the satellite class) and has a repeated root mod 5 (5 is the ramified prime), giving a 4-vector eigenspace of period 4 versus 20 vectors of period 20 (=Pisano period pi(5)). By CRT/lcm composition, states that are generic mod 3 (period 8) and land in the mod-5 eigenspace (period 4) still have combined period 8, producing exactly 8x4=32 satellites the (m//3)|b,e divisor shortcut misses whenever 5|m; verified for m in {15,30,45,60,75}, with the shortcut exact (0 misses) on m in {9,24}. Checks Fibonacci-matrix conjugacy, mod-3 irreducibility/period-8, mod-5 Jordan-eigenspace/period-4, CRT composition examples, full bounded-audit recomputation of the 32-miss count, known-moduli exactness, and rejects Hensel-generalization/classifier-replacement/orbit-lift overclaims; 1 PASS + 2 FAIL fixtures; self-test ok. Author: Will Dale + Claude 2026-07-23.",

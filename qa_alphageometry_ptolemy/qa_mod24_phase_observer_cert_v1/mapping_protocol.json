@@ -1,0 +1,72 @@
+{
+  "protocol_version": "QA_MAPPING_PROTOCOL.v1",
+  "mapping_id": "qa_mod24_phase_observer_cert_v1",
+  "state_manifold": {
+    "state_type": "No-Zero mod-24 pair plus bijective finite observer chart",
+    "embedding_function": "h=(C,F,G,E) modulo 24, F=ab, E=e*e; finite phase labels decode all 576 pair states.",
+    "constraints": [
+      "b,e integers in 1..24",
+      "d=b+e and a=b+2e derived",
+      "Observation must belong to the 50-state image",
+      "Primitive fibres require 16 phase labels"
+    ]
+  },
+  "generators": [
+    {
+      "name": "T",
+      "transition_rule": "(b,e)->(e,qa_mod(b+e,24))"
+    },
+    {
+      "name": "T2",
+      "transition_rule": "T composed with T; legacy zero encoding requires explicit transport"
+    },
+    {
+      "name": "C",
+      "transition_rule": "S23: componentwise modular negation; distinct from T12=S17"
+    }
+  ],
+  "invariants": [
+    {
+      "name": "canonical_packet",
+      "definition": "C=2de,F=ab,G=d*d+e*e,E=e*e"
+    },
+    {
+      "name": "codec",
+      "definition": "decode(encode(s))=s and encode(decode(l))=l"
+    },
+    {
+      "name": "transport",
+      "definition": "The lifted update is conjugate to the declared integer generator"
+    }
+  ],
+  "failure_taxonomy": [
+    {
+      "fail_type": "GENERATOR_CONTRACT",
+      "trigger_condition": "Wrong generator clock"
+    },
+    {
+      "fail_type": "MISSING_E",
+      "trigger_condition": "Inadequate globally closed observation"
+    },
+    {
+      "fail_type": "LIFT_TRANSITION",
+      "trigger_condition": "Incorrect phase permutation"
+    },
+    {
+      "fail_type": "FLOAT_STATE",
+      "trigger_condition": "Floating QA state"
+    },
+    {
+      "fail_type": "SCOPE",
+      "trigger_condition": "Unsupported measurement or formal-verification claim"
+    }
+  ],
+  "reachability": {
+    "graph_type": "finite directed permutations",
+    "component_analysis": "Exact finite cycle census of the 576-state domain and 50-observation image"
+  },
+  "determinism_contract": {
+    "invariant_diff_defined": true,
+    "nondeterminism_proof": "Every named generator is an explicit function on a finite integer domain; certificates are replayed against all states and exact phase charts."
+  }
+}

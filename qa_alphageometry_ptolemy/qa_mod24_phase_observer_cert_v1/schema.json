@@ -1,0 +1,432 @@
+{
+  "$id": "urn:qa:mod24-phase-observer:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Serialization schema; semantic acceptance also requires phase_observer24.py verify.",
+  "properties": {
+    "base_cycles": {
+      "type": "object"
+    },
+    "created": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+    },
+    "definitions": {
+      "const": {
+        "C": "2*d*e",
+        "E": "e*e",
+        "F": "a*b",
+        "G": "d*d+e*e",
+        "a": "b+2*e",
+        "d": "b+e"
+      }
+    },
+    "generators": {
+      "const": {
+        "C": {
+          "canonical_steps": null,
+          "id": "QA_COMPLEMENT_NOZERO.v1",
+          "matrix": [
+            [
+              23,
+              0
+            ],
+            [
+              0,
+              23
+            ]
+          ]
+        },
+        "T": {
+          "canonical_steps": 1,
+          "id": "QA_T_NOZERO.v1",
+          "matrix": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "T2": {
+          "canonical_steps": 2,
+          "id": "QA_T2_NOZERO.v1",
+          "matrix": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "modulus": {
+      "const": 24
+    },
+    "observation_order": {
+      "const": [
+        "C",
+        "F",
+        "G",
+        "E"
+      ]
+    },
+    "observation_rows": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "chart": {
+            "enum": [
+              "three_unit_bits_plus_branch",
+              "ordered_fibre"
+            ]
+          },
+          "observation": {
+            "items": {
+              "maximum": 24,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "type": "array"
+          },
+          "phase_bits": {
+            "enum": [
+              2,
+              3,
+              4
+            ],
+            "type": "integer"
+          },
+          "phase_size": {
+            "enum": [
+              4,
+              8,
+              16
+            ],
+            "type": "integer"
+          },
+          "primitive": {
+            "type": "boolean"
+          },
+          "representatives": {
+            "items": {
+              "items": {
+                "maximum": 24,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "maxItems": 2,
+            "type": "array"
+          },
+          "states_by_phase": {
+            "items": {
+              "items": {
+                "maximum": 24,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "maxItems": 16,
+            "minItems": 4,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "unit_permutations": {
+            "items": {
+              "items": {
+                "maximum": 15,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 16,
+              "minItems": 4,
+              "type": "array"
+            },
+            "maxItems": 8,
+            "minItems": 8,
+            "type": "array"
+          },
+          "updates": {
+            "additionalProperties": false,
+            "properties": {
+              "C": {
+                "additionalProperties": false,
+                "properties": {
+                  "affine": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "branch_shear": {
+                        "maximum": 7,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "branch_xor": {
+                        "enum": [
+                          0,
+                          1
+                        ],
+                        "type": "integer"
+                      },
+                      "unit_xor": {
+                        "maximum": 7,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "branch_xor",
+                      "unit_xor",
+                      "branch_shear"
+                    ],
+                    "type": "object"
+                  },
+                  "next_observation": {
+                    "items": {
+                      "maximum": 24,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "maxItems": 4,
+                    "minItems": 4,
+                    "type": "array"
+                  },
+                  "permutation": {
+                    "items": {
+                      "maximum": 15,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "maxItems": 16,
+                    "minItems": 4,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "next_observation",
+                  "permutation"
+                ],
+                "type": "object"
+              },
+              "T": {
+                "additionalProperties": false,
+                "properties": {
+                  "affine": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "branch_shear": {
+                        "maximum": 7,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "branch_xor": {
+                        "enum": [
+                          0,
+                          1
+                        ],
+                        "type": "integer"
+                      },
+                      "unit_xor": {
+                        "maximum": 7,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "branch_xor",
+                      "unit_xor",
+                      "branch_shear"
+                    ],
+                    "type": "object"
+                  },
+                  "next_observation": {
+                    "items": {
+                      "maximum": 24,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "maxItems": 4,
+                    "minItems": 4,
+                    "type": "array"
+                  },
+                  "permutation": {
+                    "items": {
+                      "maximum": 15,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "maxItems": 16,
+                    "minItems": 4,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "next_observation",
+                  "permutation"
+                ],
+                "type": "object"
+              },
+              "T2": {
+                "additionalProperties": false,
+                "properties": {
+                  "affine": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "branch_shear": {
+                        "maximum": 7,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "branch_xor": {
+                        "enum": [
+                          0,
+                          1
+                        ],
+                        "type": "integer"
+                      },
+                      "unit_xor": {
+                        "maximum": 7,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "branch_xor",
+                      "unit_xor",
+                      "branch_shear"
+                    ],
+                    "type": "object"
+                  },
+                  "next_observation": {
+                    "items": {
+                      "maximum": 24,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "maxItems": 4,
+                    "minItems": 4,
+                    "type": "array"
+                  },
+                  "permutation": {
+                    "items": {
+                      "maximum": 15,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "maxItems": 16,
+                    "minItems": 4,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "next_observation",
+                  "permutation"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "T",
+              "T2",
+              "C"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "observation",
+          "primitive",
+          "chart",
+          "phase_size",
+          "phase_bits",
+          "representatives",
+          "states_by_phase",
+          "updates",
+          "unit_permutations"
+        ],
+        "type": "object"
+      },
+      "maxItems": 50,
+      "minItems": 50,
+      "type": "array"
+    },
+    "raw_packet_audit": {
+      "type": "object"
+    },
+    "repository_commit": {
+      "const": "ae6792d8e7c9e724c12736ee001e18906abce1c5"
+    },
+    "residue_encoding": {
+      "const": "No-Zero integers 1..24"
+    },
+    "schema_id": {
+      "const": "QA_MOD24_PHASE_OBSERVER_CERT.v1"
+    },
+    "scope": {
+      "const": {
+        "Lean_formalization": false,
+        "domain": "all 576 mod-24 pair states",
+        "measurement_benchmark": false,
+        "meta_validator_registered": false,
+        "remote_repository_modified": false,
+        "verification": "exact finite replay"
+      }
+    },
+    "unit_basis": {
+      "const": [
+        5,
+        7,
+        23
+      ]
+    },
+    "unit_bit_order": {
+      "const": [
+        1,
+        5,
+        7,
+        11,
+        23,
+        19,
+        17,
+        13
+      ]
+    },
+    "verification": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_id",
+    "created",
+    "scope",
+    "repository_commit",
+    "modulus",
+    "residue_encoding",
+    "definitions",
+    "observation_order",
+    "generators",
+    "unit_basis",
+    "unit_bit_order",
+    "raw_packet_audit",
+    "observation_rows",
+    "base_cycles",
+    "verification"
+  ],
+  "title": "QA_MOD24_PHASE_OBSERVER_CERT.v1",
+  "type": "object"
+}

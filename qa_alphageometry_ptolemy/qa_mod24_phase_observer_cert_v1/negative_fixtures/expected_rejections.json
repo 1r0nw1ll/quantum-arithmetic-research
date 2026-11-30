@@ -1,0 +1,58 @@
+[
+  {
+    "expected_error": "GENERATOR_CONTRACT",
+    "file": "wrong_clock.json"
+  },
+  {
+    "expected_error": "ENCODING",
+    "file": "zero_encoding.json"
+  },
+  {
+    "expected_error": "DEFINITIONS",
+    "file": "wrong_F.json"
+  },
+  {
+    "expected_error": "MISSING_E",
+    "file": "missing_E.json"
+  },
+  {
+    "expected_error": "PHASE_CAPACITY",
+    "file": "one_bit_phase.json"
+  },
+  {
+    "expected_error": "LIFT_TRANSITION",
+    "file": "frozen_phase.json"
+  },
+  {
+    "expected_error": "PHASE_PERMUTATION",
+    "file": "non_permutation.json"
+  },
+  {
+    "expected_error": "AFFINE_UPDATE",
+    "file": "wrong_affine.json"
+  },
+  {
+    "expected_error": "RAW_PACKET_CLAIM",
+    "file": "global_packet_closure.json"
+  },
+  {
+    "expected_error": "VERIFICATION_CLAIM",
+    "file": "conjugation_as_half_period.json"
+  },
+  {
+    "expected_error": "UNIT_BITS",
+    "file": "wrong_unit_dictionary.json"
+  },
+  {
+    "expected_error": "OBSERVATION_COVERAGE",
+    "file": "missing_nonprimitive.json"
+  },
+  {
+    "expected_error": "FLOAT_STATE",
+    "file": "floating_point.json"
+  },
+  {
+    "expected_error": "SCOPE",
+    "file": "claimed_measurements.json"
+  }
+]

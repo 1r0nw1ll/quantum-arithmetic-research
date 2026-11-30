@@ -1,0 +1,6 @@
+{
+  "generator": "generate_lean.py",
+  "observer_source_sha256": "ba677820402e4f61ffc86639a9f05099abe4d2d2dca31b6a7b134ac2740afee5",
+  "lean_source_sha256": "5f07fe5d990a8ee247829cdebebc1f7c44d0a7388e6b0298913ea57e3d3261f3",
+  "table_semantics": "Flattened valid (observation,phase) charts, all 576 valid lifts. Lean independently defines tuple dynamics and checks exported production transitions."
+}

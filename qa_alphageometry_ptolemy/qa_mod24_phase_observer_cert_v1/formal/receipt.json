@@ -1,0 +1,32 @@
+{
+  "status": "PASS_LEAN",
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "source_sha256": "5f07fe5d990a8ee247829cdebebc1f7c44d0a7388e6b0298913ea57e3d3261f3",
+  "finite_table_proofs": "native_decide",
+  "quadratic_and_clock_proofs": "kernel decide",
+  "all_step_reconstruction": "induction from checked transition conjugacy",
+  "trusted_dependencies": [
+    "propext",
+    "Lean.ofReduceBool"
+  ],
+  "unproved_placeholders": false,
+  "full_python_checker_formalized": false,
+  "theorems": [
+    "run_add",
+    "decode_encode",
+    "encode_decode",
+    "transition",
+    "transition2",
+    "clock",
+    "quadratic_closure",
+    "half_period",
+    "full_period",
+    "primitive_half_phase",
+    "primitive_conjugation_phase",
+    "conjugation_not_T_power",
+    "all_steps",
+    "reconstructed_all_steps",
+    "all_steps2",
+    "reconstructed_all_steps2"
+  ]
+}

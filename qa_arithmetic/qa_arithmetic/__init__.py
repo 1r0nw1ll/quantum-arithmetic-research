@@ -23,6 +23,7 @@ from qa_arithmetic.core import (
 )
 
 from qa_arithmetic.identities import identities, IDENTITY_NAMES
+from qa_arithmetic.phase_observer24 import PhaseObserver24, LiftedState24
 
 __all__ = [
     "qa_step",
@@ -36,4 +37,6 @@ __all__ = [
     "IDENTITY_NAMES",
     "KNOWN_MODULI",
     "self_test",
+    "PhaseObserver24",
+    "LiftedState24",
 ]
